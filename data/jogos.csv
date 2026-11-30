@@ -7962,12 +7962,12 @@ ID,rodada,data,hora,mandante,visitante,formacao_mandante,formacao_visitante,tecn
 ,37,26/11/2026,20:00,Sao Paulo,Clube do Remo,,,,,,,3,1,,,,2026
 ,37,27/11/2026,20:00,Fluminense,Cruzeiro,,,,,,,0,1,,,,2026
 ,37,28/11/2026,21:00,Botafogo,Bahia,,,,,,,1,2,,,,2026
-,37,29/11/2026,16:00,Coritiba,Flamengo,,,,,,,,,,,,2026
-,37,29/11/2026,16:00,Vitoria,Santos,,,,,,,,,,,,2026
-,37,29/11/2026,18:30,Corinthians,Gremio,,,,,,,,,,,,2026
-,37,29/11/2026,18:30,Internacional,Bragantino,,,,,,,,,,,,2026
-,37,29/11/2026,18:30,Mirassol,Athletico-PR,,,,,,,,,,,,2026
-,37,29/11/2026,19:30,Atletico-MG,Vasco,,,,,,,,,,,,2026
+,37,29/11/2026,16:00,Coritiba,Flamengo,,,,,,,2,2,,,,2026
+,37,29/11/2026,16:00,Vitoria,Santos,,,,,,,2,3,,,,2026
+,37,29/11/2026,18:30,Corinthians,Gremio,,,,,,,3,1,,,,2026
+,37,29/11/2026,18:30,Internacional,Bragantino,,,,,,,1,0,,,,2026
+,37,29/11/2026,18:30,Mirassol,Athletico-PR,,,,,,,3,0,,,,2026
+,37,29/11/2026,19:30,Atletico-MG,Vasco,,,,,,,0,2,,,,2026
 ,38,02/12/2026,21:30,Athletico-PR,Sao Paulo,,,,,,,,,,,,2026
 ,38,02/12/2026,21:30,Bahia,Atletico-MG,,,,,,,,,,,,2026
 ,38,02/12/2026,21:30,Bragantino,Fluminense,,,,,,,,,,,,2026
