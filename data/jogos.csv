@@ -7968,13 +7968,13 @@ ID,rodada,data,hora,mandante,visitante,formacao_mandante,formacao_visitante,tecn
 ,37,29/11/2026,18:30,Internacional,Bragantino,,,,,,,1,0,,,,2026
 ,37,29/11/2026,18:30,Mirassol,Athletico-PR,,,,,,,3,0,,,,2026
 ,37,29/11/2026,19:30,Atletico-MG,Vasco,,,,,,,0,2,,,,2026
-,38,02/12/2026,21:30,Athletico-PR,Sao Paulo,,,,,,,,,,,,2026
-,38,02/12/2026,21:30,Bahia,Atletico-MG,,,,,,,,,,,,2026
-,38,02/12/2026,21:30,Bragantino,Fluminense,,,,,,,,,,,,2026
-,38,02/12/2026,21:30,Cruzeiro,Internacional,,,,,,,,,,,,2026
-,38,02/12/2026,21:30,Flamengo,Chapecoense,,,,,,,,,,,,2026
-,38,02/12/2026,21:30,Gremio,Mirassol,,,,,,,,,,,,2026
-,38,02/12/2026,21:30,Palmeiras,Coritiba,,,,,,,,,,,,2026
-,38,02/12/2026,21:30,Clube do Remo,Corinthians,,,,,,,,,,,,2026
-,38,02/12/2026,21:30,Santos,Botafogo,,,,,,,,,,,,2026
-,38,02/12/2026,21:30,Vasco,Vitoria,,,,,,,,,,,,2026
+,38,02/12/2026,21:30,Athletico-PR,Sao Paulo,,,,,,,1,1,,,,2026
+,38,02/12/2026,21:30,Bahia,Atletico-MG,,,,,,,2,1,,,,2026
+,38,02/12/2026,21:30,Bragantino,Fluminense,,,,,,,2,1,,,,2026
+,38,02/12/2026,21:30,Cruzeiro,Internacional,,,,,,,3,2,,,,2026
+,38,02/12/2026,21:30,Flamengo,Chapecoense,,,,,,,0,0,,,,2026
+,38,02/12/2026,21:30,Gremio,Mirassol,,,,,,,1,0,,,,2026
+,38,02/12/2026,21:30,Palmeiras,Coritiba,,,,,,,1,1,,,,2026
+,38,02/12/2026,21:30,Clube do Remo,Corinthians,,,,,,,0,3,,,,2026
+,38,02/12/2026,21:30,Santos,Botafogo,,,,,,,4,0,,,,2026
+,38,02/12/2026,21:30,Vasco,Vitoria,,,,,,,3,0,,,,2026
