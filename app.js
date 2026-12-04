@@ -312,7 +312,7 @@ const played=all.filter(g=>g.hg!=null),fixed=[];let np=0;
 G.forEach((g,i)=>{if(g.y==y&&g.hg==null){np++;if(st.sim[i])fixed.push({h:g.h,a:g.a,hg:st.sim[i].h,ag:st.sim[i].a})}});
 const cur=calc(played,names),prj=calc([...played,...fixed],names),p0={};cur.forEach((t,i)=>p0[t.n]=i+1);
 const n=prj.length,mc=st.mc,ex=mc?'<th>Título</th><th>G4</th><th>Z4</th>':'';
-const pc=v=>(v/mc.N*100).toFixed(1)+'%';
+const pc=v=>(v/mc.N*100).toFixed(1).replace('.',',')+'%';
 $('#ss').innerHTML=`<div class="card"><h2>${y} <span class="mut">classificação projetada • ${fixed.length} de ${np} jogos definidos</span></h2><div class="sc"><table><tr><th>#</th><th class="t">Time</th><th>P</th><th>J</th><th>V</th><th>SG</th><th class="dcol">Δ</th>${ex}</tr>`+
 prj.map((t,i)=>{const d=(p0[t.n]||i+1)-(i+1),dd=d>0?'▲'+d:d<0?'▼'+(-d):'=';const e=mc?`<td>${pc(mc.d[t.n].c)}</td><td>${pc(mc.d[t.n].g)}</td><td>${pc(mc.d[t.n].r)}</td>`:'';
 return`<tr class="${zone(y,i,n)}"><td>${i+1}</td><td class="t">${tb(t.n)}<span class="nm">${t.n}</span></td><td class="p">${t.P}${t.pen?'<sup title="Perdeu '+t.pen+' pts por punição">*</sup>':''}</td><td>${t.J}</td><td>${t.V}</td><td class="${sgc(t.SG)}">${t.SG>0?'+':''}${t.SG}</td><td class="dcol">${dd}</td>${e}</tr>`}).join('')+
