@@ -28,20 +28,26 @@ const ys=[...new Set(G.map(g=>g.y))].sort((a,b)=>b-a);const def=[ys[0],ys.includ
 {const asc=[...ys].reverse(),oa=asc.map(y=>`<option>${y}</option>`).join('');$('#hf').innerHTML=oa;$('#ht').innerHTML=oa;$('#ht').selectedIndex=asc.length-1;$('#sx').innerHTML='<option value="all">Todas as temporadas</option>'+ys.map(y=>`<option>${y}</option>`).join('');$('#sx').selectedIndex=1}
 $('#msg').textContent=`${G.length} jogos • ${ys.length} temporadas (${ys[ys.length-1]}–${ys[0]})`;$('#tl').innerHTML=allTeams().map(t=>`<option value="${t}">`).join('');$('#srchs').innerHTML='<option value="">🔍 Buscar time…</option>'+allTeams().map(t=>`<option value="${t}">${t}</option>`).join('');applyHash();fillTeams();draw()}
 function fillTeams(){const y=+$('#sa').value,t=[...new Set(G.filter(g=>g.y==y).flatMap(g=>[g.h,g.a]))].sort();$('#ft').innerHTML='<option value="">Todos</option>'+t.map(x=>`<option>${x}</option>`).join('')}
+const DESEMPATES=[
+  {y:2026,a:'Mirassol',b:'Grêmio',m:'menos cartões amarelos'}
+];
+const tieFull=(y,X,m,tn,X0)=>{if(X0||tn!='t'||m!='t')return false;if(!X)return true;const mr=Math.max(0,...G.filter(g=>g.y==y).map(g=>g.r));return X>=mr};
+const tieRule=(y,a,b)=>{const ka=nk(a),kb=nk(b);for(const d of DESEMPATES)if(d.y==y){const A=nk(d.a),B=nk(d.b);if(ka==A&&kb==B)return -1;if(ka==B&&kb==A)return 1}return 0};
+function tieNote(y,X,m,tn,X0){if(!tieFull(y,X,m,tn,X0))return'';const rows=table(y,X,m,tn,X0),out=[];for(const d of DESEMPATES){if(d.y!=y)continue;const A=rows.find(t=>nk(t.n)==nk(d.a)),B=rows.find(t=>nk(t.n)==nk(d.b));if(A&&B&&A.P==B.P&&A.V==B.V&&A.SG==B.SG&&A.GP==B.GP)out.push(`${A.n} à frente de ${B.n} por ${d.m}`)}return out.length?`<div class="mut" style="margin-top:4px">Desempate: ${out.join('; ')}.</div>`:''}
 const TC=new Map();let TCG=null;
 function table(y,X,m,tn='t',X0=0){if(TCG!==G){TC.clear();TCG=G}const k=y+'|'+X+'|'+m+'|'+tn+'|'+X0;let r=TC.get(k);if(!r){r=table0(y,X,m,tn,X0);TC.set(k,r)}return r}
-function table0(y,X,m,tn='t',X0=0){const hf=halfOf(y);const T={};const get=n=>T[n]||(T[n]={n,P:0,J:0,V:0,E:0,D:0,GP:0,GC:0});
+function table0(y,X,m,tn='t',X0=0){const hf=halfOf(y),full=tieFull(y,X,m,tn,X0);const T={};const get=n=>T[n]||(T[n]={n,P:0,J:0,V:0,E:0,D:0,GP:0,GC:0});
 for(const g of G){if(g.y!=y||g.hg==null||g.ag==null||(X&&g.r>X)||(X0&&g.r<X0)||(tn=='1'&&g.r>hf)||(tn=='2'&&g.r<=hf))continue;
 const sides=[[g.h,g.hg,g.ag,'h'],[g.a,g.ag,g.hg,'a']];for(const[n,f,c,s]of sides){if(m!='t'&&m!=s)continue;const t=get(n);t.J++;t.GP+=f;t.GC+=c;if(f>c){t.V++;t.P+=3}else if(f==c){t.E++;t.P++}else t.D++}}
 const pn=penOn(y,X,m,tn,X0);
-return Object.values(T).map(t=>{t.SG=t.GP-t.GC;for(const p of pn)if(nk(p.t)==nk(t.n)){t.P-=p.p;t.pen=(t.pen||0)+p.p}return t}).sort((a,b)=>b.P-a.P||b.V-a.V||b.SG-a.SG||b.GP-a.GP||a.n.localeCompare(b.n))}
+return Object.values(T).map(t=>{t.SG=t.GP-t.GC;for(const p of pn)if(nk(p.t)==nk(t.n)){t.P-=p.p;t.pen=(t.pen||0)+p.p}return t}).sort((a,b)=>b.P-a.P||b.V-a.V||b.SG-a.SG||b.GP-a.GP||(full?tieRule(y,a.n,b.n):0)||a.n.localeCompare(b.n))}
 let lastPanelPos={};
 const dvf=(t,pv)=>{if(!pv)return'';const p=pv[nk(t.n)];if(!p)return'';const d=p-t.pos;return d>0?`<span class="dv up" title="Subiu ${d} posição(ões) em relação ao painel anterior">▲${d}</span>`:d<0?`<span class="dv dn2" title="Caiu ${-d} posição(ões) em relação ao painel anterior">▼${-d}</span>`:''};
 function panel(y,pv){lastPanelPos={};const [X0,X]=rng(),m=st.m,zon=m=='t'&&st.tn=='t'&&!X0&&!X,srt=!!st.sk,rows=table(y,X,m,st.tn,X0),n=rows.length,hf=halfOf(y),tl=st.tn=='1'?` • 1º turno (rodadas 1–${hf})`:st.tn=='2'?` • 2º turno (rodadas ${hf+1}–${2*hf})`:'';
 const mt={t:'Geral',h:'Só em casa',a:'Só fora'}[m];
 if(!rows.length)return`<div class="card"><h2>${y}</h2><p class="mut">Nenhum jogo encontrado com os filtros escolhidos.</p><button data-clear="1">Limpar filtros</button></div>`;
 return`<div class="card"><h2>${y} <span class="mut">${mt}${tl} • ${rtxt(X0,X)}</span><button class="mob colbtn" data-cols="1">${st.cols?'Menos colunas':'Mais colunas'}</button><button class="expb" data-exp="1" title="Baixar tabela em CSV">⬇ CSV</button></h2><div class="sc${st.cols?' allc':''}"><table class="ctab${pv?' cmpd':''}"><tr>${heads()}</tr>`+
-ord(rows).map((t,ix)=>{const i=t.pos-1,zc=srt?'':(zon||zone(y,i,n)=='dn')?zone(y,i,n):'',kk=nk(t.n);lastPanelPos[kk]=t.pos;return`<tr class="${zc}${st.fx&&nk(st.fx)==kk?' fx':''}" data-k="${kk}"><td>${ix+1}${srt?'':dvf(t,pv)}</td><td class="t">${tb(t.n)}<span class="nm">${t.n}</span></td><td class="p">${t.P}${t.pen?'<sup title="Perdeu '+t.pen+' pts por punição">*</sup>':''}</td><td>${t.J}</td><td>${t.V}</td><td class="xc">${t.E}</td><td class="xc">${t.D}</td><td class="xc">${t.GP}</td><td class="xc">${t.GC}</td><td class="${sgc(t.SG)}">${t.SG>0?'+':''}${t.SG}</td><td class="xc">${ap(t)}</td></tr>`}).join('')+`</table></div>${(()=>{const lg=srt?'':leg(y,n,zon)+(zon?zl(y,n):'');return lg?`<div class="zl">${lg}</div>`:''})()}${penOn(y,X,m,st.tn,X0).length?`<div class="mut" style="margin-top:4px">* Punições: ${penOn(y,X,m,st.tn,X0).map(p=>`${p.t} −${p.p} pts (${p.m})`).join('; ')}.</div>`:''}</div>`}
+ord(rows).map((t,ix)=>{const i=t.pos-1,zc=srt?'':(zon||zone(y,i,n)=='dn')?zone(y,i,n):'',kk=nk(t.n);lastPanelPos[kk]=t.pos;return`<tr class="${zc}${st.fx&&nk(st.fx)==kk?' fx':''}" data-k="${kk}"><td>${ix+1}${srt?'':dvf(t,pv)}</td><td class="t">${tb(t.n)}<span class="nm">${t.n}</span></td><td class="p">${t.P}${t.pen?'<sup title="Perdeu '+t.pen+' pts por punição">*</sup>':''}</td><td>${t.J}</td><td>${t.V}</td><td class="xc">${t.E}</td><td class="xc">${t.D}</td><td class="xc">${t.GP}</td><td class="xc">${t.GC}</td><td class="${sgc(t.SG)}">${t.SG>0?'+':''}${t.SG}</td><td class="xc">${ap(t)}</td></tr>`}).join('')+`</table></div>${(()=>{const lg=srt?'':leg(y,n,zon)+(zon?zl(y,n):'');return lg?`<div class="zl">${lg}</div>`:''})()}${penOn(y,X,m,st.tn,X0).length?`<div class="mut" style="margin-top:4px">* Punições: ${penOn(y,X,m,st.tn,X0).map(p=>`${p.t} −${p.p} pts (${p.m})`).join('; ')}.</div>`:''}${tieNote(y,X,m,st.tn,X0)}</div>`}
 function hist(){const [X0,X]=rng(),m=st.m,tn=st.tn,a=+$('#hf').value,b=+$('#ht').value,lo=Math.min(a,b),hi=Math.max(a,b);
 const ys=[...new Set(G.map(g=>g.y))].filter(y=>y>=lo&&y<=hi).sort((p,q)=>p-q),T={};
 for(const y of ys)for(const t of table(y,X,m,tn,X0)){const k=nk(t.n),o=T[k]||(T[k]={n:t.n,P:0,J:0,V:0,E:0,D:0,GP:0,GC:0,ys:0,pen:0});o.n=t.n;for(const f of['P','J','V','E','D','GP','GC'])o[f]+=t[f];o.pen+=t.pen||0;if(t.J)o.ys++}
@@ -156,7 +162,7 @@ const penOn=(y,X,m,tn='t',X0=0)=>{const hf=halfOf(y);return m=='t'?PEN.filter(p=
 const fromCount=(a,b,c)=>({lg:a?`1-${a}`:'',lp:b?`${a+1}-${a+b}`:'',sa:c?`${a+b+1}-${a+b+c}`:''});
 const VAGAS={};
 for(let y=2027;y<=2050;y++)VAGAS[y]=fromCount(4,1,6);   // anos depois de 2026: 4 direta + 1 preliminar; Sul-Americana do 6º ao 11º
-VAGAS[2026]=fromCount(4,2,6);                            // 4 direta + 2 preliminar; Sul-Americana do 7º ao 12º
+VAGAS[2026]={lg:'1-5,16',lp:'6-7',sa:'8-13'};                            // 4 direta + 2 preliminar; Sul-Americana do 7º ao 12º
 VAGAS[2006]={lg:'1-3,11',lp:'4-5',sa:'6-10,12-13',nota:'Flamengo: Título Copa do Brasil. Internacional: Título Libertadores'};
 VAGAS[2007]={lg:'1-4',lp:'5',sa:'6-12',nota:'Fluminense: Título Copa do Brasil'};
 VAGAS[2008]={lg:'1-3,11',lp:'4',sa:'5-10,12-14',nota:'Internacional: Título Sulamericana'};
