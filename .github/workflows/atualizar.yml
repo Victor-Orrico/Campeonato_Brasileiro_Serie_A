@@ -26,10 +26,13 @@ jobs:
           FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
           TEMPORADAS: ${{ github.event.inputs.temporadas || '2026' }}
         run: python scripts/atualizar_jogos.py
+      - name: Gerar páginas estáticas (para o Google)
+        if: ${{ always() }}
+        run: python scripts/gerar_paginas.py
       - name: Commit se houve mudança
         if: ${{ always() }}      # grava as temporadas válidas mesmo se outra foi ignorada (o job fica vermelho e o GitHub avisa)
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
-          git add -A data
+          git add -A data classificacao time campeoes estatico.css sitemap.xml
           git diff --cached --quiet || (git commit -m "Atualiza jogos" && git pull --rebase && git push)
