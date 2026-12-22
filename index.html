@@ -137,7 +137,17 @@ header{margin:0 -12px 12px;padding:16px 14px}header h1{font-size:20px}
 tr.mh td{background:color-mix(in srgb,var(--acc) 14%,transparent)}
 .dv{font-size:11px;font-weight:700;margin-left:4px}.dv.up{color:var(--pos)}.dv.dn2{color:var(--neg)}
 td:first-child{min-width:38px}
-.expb{margin-left:auto;font-size:12px;padding:4px 10px}h2 .rstb,h2 .colbtn{margin-left:6px}
+.vs-ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:8px}.vs-ctl label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mut);flex:1 1 150px;min-width:0}.vs-ctl select{width:100%;min-width:0}.vs-sw{flex:none;padding:8px 12px;font-size:18px;line-height:1}.vs-f label{flex:1 1 120px}
+.vs-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 10px}.vs-tm{display:flex;align-items:center;gap:8px;flex:1;min-width:0;font-size:18px}.vs-tm.r{justify-content:flex-end;text-align:right}.vs-tm b{overflow-wrap:anywhere}.vs-tm .tb{width:40px;height:40px;font-size:12px;margin:0;flex:none}
+.vs-big{display:flex;align-items:center;gap:12px;font-variant-numeric:tabular-nums;text-align:center}.vs-big span{font-size:44px;font-weight:800;line-height:1;opacity:.55}.vs-big span.w{opacity:1;color:var(--acc)}.vs-big small{font-size:12px;color:var(--mut);max-width:70px}
+.vs-bar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--line)}.vs-bar i{display:block;height:100%}.vs-bar .a{background:var(--acc)}.vs-bar .e{background:#a9b6ae}.vs-bar .b{background:#f59e0b}
+.vs-sc{overflow-x:auto}.vs-cap{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin:6px 0 12px;gap:8px}
+.vs-tab{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.vs-tab td{padding:8px 6px;border-top:1px solid var(--line);text-align:center;font-size:15px}.vs-tab td.vl{color:var(--mut);font-size:13px;width:34%}.vs-tab td.va{text-align:right;width:33%}.vs-tab td.vb{text-align:left;width:33%}
+.card h3{font-size:15px;margin:18px 0 6px}.vs-m,.vs-g{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}.vs-m th,.vs-m td,.vs-g th,.vs-g td{padding:7px 6px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}.vs-m td.t,.vs-m th.t{text-align:left}
+.vs-g th{font-size:12px;color:var(--mut);font-weight:600}.vs-g td.h,.vs-g th.h{text-align:right}.vs-g td.a,.vs-g th.a{text-align:left}.vs-g td.h .tb{margin:0 0 0 8px}.vs-g td.a .tb{margin:0 8px 0 0}.vs-g .tn.me{font-weight:700}.vs-g .tb{width:22px;height:22px;font-size:8px}
+.vr{display:inline-block;min-width:24px;padding:2px 0;border-radius:6px;font-size:12px;font-weight:700;color:#fff}.vrV{background:var(--pos)}.vrE{background:#8a978f}.vrD{background:var(--neg)}
+.vds{display:none}.vs-tm b{overflow-wrap:break-word;word-break:normal}@media(max-width:600px){.vs-big span{font-size:34px}.vs-big small{max-width:56px}.vs-tm,.vs-tm.r{flex-direction:column;justify-content:center;text-align:center;font-size:13px;gap:4px;flex:1 1 0}.vs-tm.r{flex-direction:column-reverse}.vs-tm .tb{width:34px;height:34px}.vs-g th,.vs-g td{padding:7px 3px;font-size:13px}.vs-g .tb{display:none}.vcol{display:none}.vdl{display:none}.vds{display:inline}.vs-f label:first-child{flex-basis:100%}.vs-g td.h,.vs-g td.a{white-space:normal}.vs-ctl select{font-size:14px}}
+.expb{margin-left:auto;font-size:12px;padding:4px 10px}.shb{margin-left:6px}.shb.first{margin-left:auto}h2 .rstb,h2 .colbtn{margin-left:6px}
 .ds{display:none}
 .tsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
 .tkb{background:color-mix(in srgb,var(--acc) 9%,var(--card));border:1px solid var(--line);border-radius:10px;padding:10px 12px}.tkb b{display:block;font-size:22px}.tkb span{font-size:13px;color:var(--mut)}.tkb small{display:block;font-size:12px;color:var(--mut);margin-top:2px}
@@ -265,7 +275,7 @@ body{overflow-x:clip}
 <div class="chips" id="chips"><button id="fbtn" aria-haspopup="dialog">☰ Filtros</button><span id="chl"></span></div>
 <div class="bar" id="fbar">
 <button id="fclose2" class="mob" aria-label="Fechar filtros">✕ Fechar filtros</button>
-<div class="seg" id="tabs" role="tablist" aria-label="Seções"><button data-t="c" class="on">Classificação</button><button data-t="h">Histórico</button><button data-t="x">Estatísticas</button><button data-t="p">Time</button><button data-t="e">Evolução</button><button data-t="j">Jogos</button><button data-t="s">Simulação</button></div>
+<div class="seg" id="tabs" role="tablist" aria-label="Seções"><button data-t="c" class="on">Classificação</button><button data-t="h">Histórico</button><button data-t="x">Estatísticas</button><button data-t="p">Time</button><button data-t="v">Confrontos</button><button data-t="e">Evolução</button><button data-t="j">Jogos</button><button data-t="s">Simulação</button></div>
 <label id="la">Temporada<select id="sa"></select></label>
 <div id="lb" class="hide" style="display:flex;flex-direction:column;font-size:12px;color:var(--mut);gap:3px">Temporadas a comparar<div id="chk" class="chk"></div></div>
 <label id="lh" class="hide">Período<div style="display:flex;gap:6px;align-items:center"><select id="hf"></select> a <select id="ht"></select></div></label>
@@ -291,7 +301,7 @@ body{overflow-x:clip}
 <div>Site independente, sem vínculo com a CBF ou com os clubes. © Victor Orrico</div><div id="upd"></div></footer>
 </main>
 <div id="bd"></div>
-<div id="more" role="menu" aria-label="Mais seções"><button data-t="p">👕 Time</button><button data-t="h">📚 Histórico</button><button data-t="e">📉 Evolução</button></div>
+<div id="more" role="menu" aria-label="Mais seções"><button data-t="p">👕 Time</button><button data-t="v">⚔️ Confrontos</button><button data-t="h">📚 Histórico</button><button data-t="e">📉 Evolução</button></div>
 <nav id="bnav" class="hide" aria-label="Navegação principal"><button data-t="c"><span aria-hidden="true">📊</span>Classificação</button><button data-t="x"><span aria-hidden="true">📈</span>Estatísticas</button><button data-t="j"><span aria-hidden="true">⚽</span>Jogos</button><button data-t="s"><span aria-hidden="true">🎯</span>Simulação</button><button data-t="more" aria-haspopup="true"><span aria-hidden="true">⋯</span>Mais</button></nav>
 <script src="app.js"></script><script data-goatcounter="https://brasileiraoemnumeros.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </body></html>
