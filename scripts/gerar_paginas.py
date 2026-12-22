@@ -376,7 +376,7 @@ class Pagina:
 <main>
 {self.corpo}
 </main>
-<footer><nav aria-label="Informações do site"><a href="{base}sobre.html">Sobre</a><a href="{base}privacidade.html">Política de privacidade</a><a href="{base}contato.html">Contato</a></nav>
+<footer><nav aria-label="Informações do site"><a href="{base}sobre.html">Sobre</a><a href="{base}privacidade.html">Política de privacidade</a><a href="{base}contato.html">Contato</a><a href="https://www.instagram.com/brasileiraoemnumeros?avpt=bGMxeng1Nm51YWNs" target="_blank" rel="noopener noreferrer me">Instagram</a></nav>
 <div>Football data provided by the <a href="https://www.football-data.org" target="_blank" rel="noopener">Football-Data.org</a> API</div>
 <div>Site independente, sem vínculo com a CBF ou com os clubes. © Victor Orrico</div></footer>
 {GOATCOUNTER}
