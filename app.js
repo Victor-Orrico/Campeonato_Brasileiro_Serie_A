@@ -377,6 +377,7 @@ const isExp=(o,cs)=>o.nodeType==1&&!(o instanceof SVGElement)&&(o.scrollWidth>o.
 orig.forEach(o=>{if(isExp(o,getComputedStyle(o))){for(let p=o.parentElement;p&&p!=card.parentElement;p=p.parentElement)anc.add(p)}});
 orig.forEach((o,i)=>{const c=cl[i],cs=getComputedStyle(o);let st2='';for(const p of IMG_PROPS){if(p=='height'&&(anc.has(o)||/^H[23]$/.test(o.tagName)))continue;const v=cs.getPropertyValue(p);if(v)st2+=p+':'+v+';'}
 if(isExp(o,cs)){st2+=`overflow:visible;max-height:none;width:${o.scrollWidth}px;height:${Math.max(o.scrollHeight,o.clientHeight)}px;`;W=Math.max(W,Math.ceil(card.getBoundingClientRect().width+(o.scrollWidth-o.clientWidth)))}
+else if(o.nodeType==1&&!(o instanceof SVGElement)&&(/auto|scroll/.test(cs.overflowX)||/auto|scroll/.test(cs.overflowY))){st2+='overflow:visible;max-height:none;height:auto;'}
 c.setAttribute('style',st2);if(o instanceof SVGElement&&o.tagName=='svg'){c.setAttribute('width',o.getBoundingClientRect().width);c.setAttribute('height',o.getBoundingClientRect().height)}});
 // imagens: escudos locais viram data URI; remotos (bloqueariam o canvas) viram a sigla
 for(let i=0;i<orig.length;i++){const o=orig[i],c=cl[i];if(o.tagName!='IMG')continue;const r=o.getBoundingClientRect();let ok=false;try{const u=new URL(o.src,location.href);if(u.origin==location.origin){const rs=await fetch(u.href);if(rs.ok){c.setAttribute('src',await blobDataUrl(await rs.blob()));ok=true}}}catch(e){}
