@@ -28,6 +28,7 @@ tr.sa td:first-child{box-shadow:inset 4px 0 #eab308;background:var(--sa)}tr.dn t
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
 .grid a{display:block;padding:10px;border:1px solid var(--line);border-radius:10px;text-decoration:none;text-align:center;background:var(--card)}
 .grid a small{display:block;color:var(--mut)}
+.grid.wide{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
 .pn{display:flex;justify-content:space-between;gap:12px;margin:18px 0;font-size:15px}
 footer{max-width:1000px;margin:28px auto 0;padding:16px 0 4px;border-top:1px solid var(--line);text-align:center;color:var(--mut);font-size:13px;line-height:1.7}
 footer nav{display:flex;gap:6px 18px;justify-content:center;flex-wrap:wrap;margin-bottom:6px}
