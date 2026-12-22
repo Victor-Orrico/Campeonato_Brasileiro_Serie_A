@@ -7,6 +7,8 @@ Lê data/jogos.csv e escreve, na raiz do repositório:
   time/index.html                   lista de times
   time/<time>/index.html            histórico de cada time
   campeoes/index.html               campeões e ranking de títulos
+  confrontos/index.html             lista dos clássicos
+  confrontos/<a>-x-<b>/index.html   histórico de cada clássico (veja CONFRONTOS abaixo)
   estatico.css                      estilo das páginas acima
   sitemap.xml                       sitemap completo
 
@@ -30,6 +32,32 @@ from urllib.parse import quote
 DOMINIO = "https://brasileiraoemnumeros.com.br"
 RAIZ = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
 NOME_SITE = "Brasileirão em Números"
+
+# Clássicos que ganham página própria. Para incluir outro, basta adicionar aqui
+# (nomes como aparecem no CSV, sem se preocupar com acentos/maiúsculas).
+GRUPOS_CONFRONTOS = [
+    ("Rio de Janeiro", ["Flamengo", "Botafogo", "Fluminense", "Vasco"]),   # todas as combinações
+    ("São Paulo", ["Palmeiras", "Corinthians", "Santos", "Sao Paulo"]),     # todas as combinações
+]
+PARES_CONFRONTOS = [
+    ("Bahia", "Vitoria"), ("Athletico-PR", "Coritiba"), ("Fortaleza", "Ceara"),
+    ("Gremio", "Internacional"), ("Atletico-MG", "Cruzeiro"),
+]
+# apelidos dos clássicos (chave = par ordenado por nome normalizado)
+APELIDOS = {
+    ("flamengo", "fluminense"): "Fla-Flu",
+    ("flamengo", "vasco"): "Clássico dos Milhões",
+    ("botafogo", "fluminense"): "Clássico Vovô",
+    ("corinthians", "palmeiras"): "Derby Paulista",
+    ("corinthians", "sao paulo"): "Majestoso",
+    ("palmeiras", "sao paulo"): "Choque-Rei",
+    ("santos", "sao paulo"): "San-São",
+    ("bahia", "vitoria"): "Ba-Vi",
+    ("athletico-pr", "coritiba"): "Atletiba",
+    ("ceara", "fortaleza"): "Clássico-Rei",
+    ("gremio", "internacional"): "Gre-Nal",
+    ("atletico-mg", "cruzeiro"): "Clássico Mineiro",
+}
 
 CSP = ("default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; "
        "img-src 'self' data: https://crests.football-data.org https://brasileiraoemnumeros.goatcounter.com; "
@@ -298,6 +326,7 @@ tr.sa td:first-child{box-shadow:inset 4px 0 #eab308;background:var(--sa)}tr.dn t
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
 .grid a{display:block;padding:10px;border:1px solid var(--line);border-radius:10px;text-decoration:none;text-align:center;background:var(--card)}
 .grid a small{display:block;color:var(--mut)}
+.grid.wide{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
 .pn{display:flex;justify-content:space-between;gap:12px;margin:18px 0;font-size:15px}
 footer{max-width:1000px;margin:28px auto 0;padding:16px 0 4px;border-top:1px solid var(--line);text-align:center;color:var(--mut);font-size:13px;line-height:1.7}
 footer nav{display:flex;gap:6px 18px;justify-content:center;flex-wrap:wrap;margin-bottom:6px}
@@ -343,7 +372,7 @@ class Pagina:
 <link rel="stylesheet" href="{base}estatico.css">
 </head><body>
 <header><div><a class="logo" href="{base}">⚽ {NOME_SITE}</a>
-<nav aria-label="Seções"><a href="{base}">Aplicativo</a><a href="{base}classificacao/">Classificações</a><a href="{base}time/">Times</a><a href="{base}campeoes/">Campeões</a></nav></div></header>
+<nav aria-label="Seções"><a href="{base}">Aplicativo</a><a href="{base}classificacao/">Classificações</a><a href="{base}time/">Times</a><a href="{base}campeoes/">Campeões</a><a href="{base}confrontos/">Confrontos</a></nav></div></header>
 <main>
 {self.corpo}
 </main>
@@ -712,8 +741,159 @@ def main():
                           "Quem foi campeão brasileiro em cada temporada da era dos pontos corridos, com pontuação do vice "
                           "e ranking de títulos.", corpo, 1, hoje_mod, "0.8", "monthly"))
 
+    # ============================================================ confrontos (clássicos)
+    pares = []
+    for _, ts in GRUPOS_CONFRONTOS:
+        for i in range(len(ts)):
+            for j in range(i + 1, len(ts)):
+                pares.append((ts[i], ts[j]))
+    pares += PARES_CONFRONTOS
+    cards_conf = []
+    vistos = set()
+    for na, nb in pares:
+        ka, kb = nk(na), nk(nb)
+        if ka not in exib or kb not in exib or (ka, kb) in vistos:
+            continue
+        vistos.add((ka, kb))
+        A, B = exib[ka], exib[kb]
+        apel = APELIDOS.get(tuple(sorted((ka, kb))))
+        jj = sorted((g for g in jogos if g["hg"] is not None and g["ag"] is not None
+                     and {nk(g["h"]), nk(g["a"])} == {ka, kb}), key=lambda g: (g["d"], g["r"]), reverse=True)
+        if not jj:
+            continue
+        prof = 2
+        sl = f"{slugs[ka]}-x-{slugs[kb]}"
+
+        def pov(g, k):  # (gols pró, gols contra) do ponto de vista de k
+            return (g["hg"], g["ag"]) if nk(g["h"]) == k else (g["ag"], g["hg"])
+        vA = sum(1 for g in jj if pov(g, ka)[0] > pov(g, ka)[1])
+        vB = sum(1 for g in jj if pov(g, kb)[0] > pov(g, kb)[1])
+        em = len(jj) - vA - vB
+        gA = sum(pov(g, ka)[0] for g in jj)
+        gB = sum(pov(g, kb)[0] for g in jj)
+        n = len(jj)
+        apA = 100 * (3 * vA + em) / (3 * n)
+        apB = 100 * (3 * vB + em) / (3 * n)
+
+        def fmtj(g):
+            d = g["d"].split("-")
+            return f"{esc(g['h'])} {g['hg']} x {g['ag']} {esc(g['a'])} ({d[2]}/{d[1]}/{d[0]})"
+
+        def maior(k):
+            c = [g for g in jj if pov(g, k)[0] > pov(g, k)[1]]
+            if not c:
+                return None
+            return max(c, key=lambda g: (pov(g, k)[0] - pov(g, k)[1], g["hg"] + g["ag"], g["d"]))
+        mA, mB = maior(ka), maior(kb)
+        y0, y1 = min(g["y"] for g in jj), max(g["y"] for g in jj)
+        per = f"{y0}–{y1}" if y0 != y1 else str(y0)
+        if vA == vB:
+            lider = "Os dois times estão empatados no número de vitórias"
+        else:
+            L, vl, vp = (A, vA, vB) if vA > vB else (B, vB, vA)
+            lider = f"O {esc(L)} leva vantagem, com {plural(vl, 'vitória', 'vitórias')} contra {vp}"
+        titulo_h1 = f"{A} x {B}" + (f" ({apel})" if apel else "")
+        partes = []
+        partes.append(
+            f"<p>{'O ' + esc(apel) + ' (' if apel else ''}<strong>{esc(A)} x {esc(B)}</strong>{')' if apel else ''} aconteceu {plural(n, 'vez', 'vezes')} "
+            f"no Campeonato Brasileiro Série A entre {per} (dados da era dos pontos corridos). {lider}; "
+            f"{plural(em, 'empate', 'empates')}. {esc(A)} marcou {gA} gols e {esc(B)} marcou {gB}, "
+            f"média de {dec((gA + gB) / n, 2)} gols por jogo.</p>")
+        ex = []
+        if mA:
+            ex.append(f"Maior vitória do {esc(A)}: {fmtj(mA)}.")
+        if mB:
+            ex.append(f"Maior vitória do {esc(B)}: {fmtj(mB)}.")
+        if ex:
+            partes.append("<p>" + " ".join(ex) + "</p>")
+        partes.append(
+            f"<h2>Resumo do confronto</h2><div class='card'><div class='sc'><table><thead><tr><th class='t'></th>"
+            f"<th>{esc(A)}</th><th>{esc(B)}</th></tr></thead><tbody>"
+            f"<tr><td class='t'>Vitórias</td><td class='p'>{vA}</td><td class='p'>{vB}</td></tr>"
+            f"<tr><td class='t'>Empates</td><td>{em}</td><td>{em}</td></tr>"
+            f"<tr><td class='t'>Gols marcados</td><td>{gA}</td><td>{gB}</td></tr>"
+            f"<tr><td class='t'>Gols por jogo</td><td>{dec(gA / n, 2)}</td><td>{dec(gB / n, 2)}</td></tr>"
+            f"<tr><td class='t'>Aproveitamento</td><td>{dec(apA)}%</td><td>{dec(apB)}%</td></tr>"
+            "</tbody></table></div></div>")
+        # por mando
+        lin = []
+        for k, nome in ((ka, A), (kb, B)):
+            for lado, rot in (("h", "mandante"), ("a", "visitante")):
+                sel = [g for g in jj if (nk(g["h"]) == k) == (lado == "h")]
+                if not sel:
+                    continue
+                v_ = sum(1 for g in sel if pov(g, k)[0] > pov(g, k)[1])
+                d_ = sum(1 for g in sel if pov(g, k)[0] < pov(g, k)[1])
+                e_ = len(sel) - v_ - d_
+                gp = sum(pov(g, k)[0] for g in sel)
+                gc = sum(pov(g, k)[1] for g in sel)
+                lin.append(f"<tr><td class='t'>{esc(nome)} {rot}</td><td>{len(sel)}</td><td>{v_}</td><td>{e_}</td><td>{d_}</td><td>{gp}–{gc}</td></tr>")
+        partes.append("<h2>Por mando de campo</h2><div class='card'><div class='sc'><table><thead><tr><th class='t'></th>"
+                      "<th>J</th><th>V</th><th>E</th><th>D</th><th>Gols</th></tr></thead><tbody>" + "".join(lin) +
+                      "</tbody></table></div></div>")
+        # lista de jogos
+        ljs = []
+        for g in jj:
+            d = g["d"].split("-")
+            ljs.append(f"<tr><td>{d[2]}/{d[1]}/{d[0]}</td><td>{g['y']} • R{g['r']}</td>"
+                       f"<td class='t'>{esc(g['h'])}</td><td class='p'>{g['hg']} x {g['ag']}</td><td class='t'>{esc(g['a'])}</td></tr>")
+        partes.append(f"<h2>Todos os jogos entre {esc(A)} e {esc(B)}</h2><div class='card'><div class='sc'><table><thead><tr>"
+                      "<th>Data</th><th>Temporada</th><th class='t'>Mandante</th><th>Placar</th><th class='t'>Visitante</th></tr></thead><tbody>"
+                      + "".join(ljs) + "</tbody></table></div><p class='mut'>Do mais recente para o mais antigo.</p></div>")
+        # perguntas rápidas
+        faq = [(f"Quem tem mais vitórias no confronto {A} x {B} no Brasileirão?",
+                ("Os dois estão empatados" if vA == vB else (A if vA > vB else B) + " lidera") +
+                f": {A} {vA} vitórias, {em} empates e {B} {vB} vitórias em {n} jogos ({per}).")]
+        partes.append("<h2>Perguntas rápidas</h2><div class='card'>" +
+                      "".join(f"<p><strong>{esc(q)}</strong><br>{esc(a)}</p>" for q, a in faq) + "</div>")
+        partes.append(
+            f'<p><a class="cta" href="{prof_url(prof, "#t=v&va=" + quote(A) + "&vb=" + quote(B))}">Abrir {esc(A)} x {esc(B)} no aplicativo</a>'
+            f'<a class="cta sec" href="{prof_url(prof, "time/" + slugs[ka] + "/")}">Histórico do {esc(A)}</a>'
+            f'<a class="cta sec" href="{prof_url(prof, "time/" + slugs[kb] + "/")}">Histórico do {esc(B)}</a></p>'
+            '<p class="mut">No aplicativo você filtra só os jogos em que um dos times foi mandante ou visitante e escolhe o período.</p>'
+            "@@RELACIONADOS@@")
+        corpo = (f'<p class="bc"><a href="{prof_url(prof, "")}">Início</a> › <a href="../">Confrontos</a> › {esc(A)} x {esc(B)}</p>'
+                 f"<h1>{esc(titulo_h1)}: histórico no Brasileirão</h1>" + "\n".join(partes))
+        desc = (f"Retrospecto de {A} x {B} no Brasileirão Série A ({per}): {vA} vitórias do {A}, {em} empates e {vB} do {B}; "
+                f"gols, maiores vitórias e todos os jogos.")
+        pg = Pagina(f"confrontos/{sl}/", f"{A} x {B}" + (f" ({apel})" if apel else "") + ": retrospecto, gols e todos os jogos no Brasileirão",
+                    desc, corpo, prof, max(g["d"] for g in jj), "0.6", "weekly")
+        pg.ka, pg.kb, pg.sl = ka, kb, sl
+        pg.nome = f"{A} x {B}"
+        pg.sub = (apel + " • " if apel else "") + f"{n} jogos"
+        paginas.append(pg)
+        cards_conf.append(pg)
+    # links entre confrontos relacionados (mesmo time) e índice
+    for pg in cards_conf:
+        rel = [q for q in cards_conf if q is not pg and (q.ka in (pg.ka, pg.kb) or q.kb in (pg.ka, pg.kb))]
+        bloco_rel = ""
+        if rel:
+            bloco_rel = ("<h2>Outros clássicos dos mesmos times</h2><div class='grid'>" +
+                         "".join(f'<a href="../{q.sl}/"><strong>{esc(q.nome)}</strong><small>{esc(q.sub)}</small></a>' for q in rel) +
+                         "</div>")
+        pg.corpo = pg.corpo.replace("@@RELACIONADOS@@", bloco_rel)
+    if cards_conf:
+        g_html = []
+        for rot, ts in GRUPOS_CONFRONTOS + [("Outros clássicos regionais", None)]:
+            if ts is None:
+                lst = [q for q in cards_conf if (q.ka, q.kb) in {(nk(a), nk(b)) for a, b in PARES_CONFRONTOS}]
+            else:
+                ks = {nk(t) for t in ts}
+                lst = [q for q in cards_conf if q.ka in ks and q.kb in ks]
+            if lst:
+                g_html.append(f"<h2>{esc(rot)}</h2><div class='grid wide'>" +
+                              "".join(f'<a href="{q.sl}/"><strong>{esc(q.nome)}</strong><small>{esc(q.sub)}</small></a>' for q in lst) + "</div>")
+        corpo = ('<p class="bc"><a href="../">Início</a> › Confrontos</p>'
+                 "<h1>Clássicos do Brasileirão: retrospecto de cada confronto</h1>"
+                 f"<p>Vitórias, empates, gols e todos os jogos dos grandes clássicos da Série A desde {anos[0]}: "
+                 "Fla-Flu, Gre-Nal, Derby Paulista, Majestoso, Ba-Vi e outros.</p>" + "".join(g_html) +
+                 '<p><a class="cta" href="../#t=v">Comparar quaisquer dois times no aplicativo</a></p>')
+        paginas.append(Pagina("confrontos/", "Clássicos do Brasileirão: retrospecto de Fla-Flu, Gre-Nal, Derby e mais",
+                              "Histórico dos principais clássicos do Campeonato Brasileiro desde 2006: vitórias, empates, "
+                              "gols e todos os jogos de cada confronto.", corpo, 1, hoje_mod, "0.7", "weekly"))
+
     # ============================================================ escrita
-    for pasta in ("classificacao", "time", "campeoes"):
+    for pasta in ("classificacao", "time", "campeoes", "confrontos"):
         alvo = RAIZ / pasta
         if alvo.exists():
             shutil.rmtree(alvo)
