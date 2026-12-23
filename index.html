@@ -199,6 +199,17 @@ td.cla{white-space:nowrap;font-weight:600;font-size:12px}.c1{color:var(--zg)}.c2
 .g.fx{table-layout:fixed;width:100%}.g.fx th,.g.fx td{overflow:hidden;text-overflow:ellipsis}
 .sc.gb{max-height:calc(100vh - 300px);max-height:calc(100dvh - 300px);overflow-y:auto}
 @media(max-width:720px){.sc.gb{max-height:calc(100vh - 330px);max-height:calc(100dvh - 330px)}}
+.ib{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;min-height:40px;padding:0;border-radius:10px;background:#ffffff26;color:#fff;border:1px solid #ffffff77;font-size:18px;line-height:1;text-decoration:none;cursor:pointer;flex:none;box-sizing:border-box}
+.ib:hover{background:#ffffff40}.ib:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(pointer:coarse),(max-width:720px){.ib{width:44px;height:44px;min-height:44px}}
+#instd{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--fg);padding:0;max-width:min(420px,calc(100vw - 32px));width:100%;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+#instd::backdrop{background:rgba(0,0,0,.55)}
+#instd .ib0{padding:22px 22px 18px}#instd h2{margin:0 0 4px;font-size:20px;letter-spacing:-.2px}
+#instd ul{list-style:none;margin:14px 0;padding:0;display:grid;gap:10px}#instd li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.35}
+#instd li i{font-style:normal;font-size:20px;line-height:1.1;flex:none;width:26px;text-align:center}#instd li b{display:block}#instd li span{color:var(--mut);font-size:13px}
+#instd .how{background:var(--hov);border-radius:10px;padding:10px 12px;font-size:13.5px;margin:0 0 14px}
+#instd .acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+#instgo{background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:700}
 .sw{position:relative;display:inline-block;width:64px;height:32px;flex:none}
 .sw input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:2;min-height:0!important;padding:0}
 .swt{position:absolute;inset:0;border-radius:999px;background:#ffffff33;border:1px solid #ffffff88;display:flex;align-items:center;justify-content:space-between;padding:0 7px;font-size:15px;line-height:1}
@@ -266,7 +277,7 @@ body{overflow-x:clip}
 #imp{border:2px dashed var(--line);border-radius:14px;padding:20px;background:var(--card);margin-bottom:16px}
 </style></head><body>
 <noscript><p style="padding:16px;max-width:640px;margin:16px auto">Este site precisa de JavaScript para mostrar a classificação, os jogos e as estatísticas do Campeonato Brasileiro Série A. Ative o JavaScript no seu navegador para usar o <strong>Brasileirão em Números</strong>.</p></noscript>
-<header><div class="hd"><div><h1>⚽ Brasileirão em Números</h1><p>Classificação, evolução por rodada e simulações</p></div><div class="srch"><span id="srchc"></span><input id="srch" type="search" list="tl" placeholder="Buscar time  ( / )" aria-label="Buscar time" autocomplete="off"><datalist id="tl"></datalist><select id="srchs" aria-label="Buscar time"></select><button id="lnk" title="Copiar o link desta tela">🔗 Copiar link</button><label class="sw" title="Tema claro / escuro"><input type="checkbox" id="thm" role="switch" aria-label="Alternar entre tema claro e escuro"><span class="swt" aria-hidden="true"><i>☀️</i><i>🌙</i><b></b></span></label><button id="inst" class="hide">📲 Instalar</button></div></div></header>
+<header><div class="hd"><div><h1>⚽ Brasileirão em Números</h1><p>Classificação, evolução por rodada e simulações</p></div><div class="srch"><span id="srchc"></span><input id="srch" type="search" list="tl" placeholder="Buscar time  ( / )" aria-label="Buscar time" autocomplete="off"><datalist id="tl"></datalist><select id="srchs" aria-label="Buscar time"></select><button id="lnk" title="Copiar o link desta tela">🔗 Copiar link</button><a id="ig" class="ib" href="https://www.instagram.com/brasileiraoemnumeros?avpt=bGMxeng1Nm51YWNs" target="_blank" rel="noopener noreferrer me" aria-label="Instagram @brasileiraoemnumeros" title="Instagram @brasileiraoemnumeros"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a><button id="thm" type="button" class="ib" aria-label="Alternar entre tema claro e escuro" title="Tema claro / escuro">☀️</button><button id="inst" type="button" class="ib" aria-label="Instalar o aplicativo" title="Instalar o aplicativo" aria-haspopup="dialog"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M12 8v6m-2.6-2.4L12 14.2l2.6-2.6"/><path d="M11 18.5h2"/></svg></button></div></div></header>
 <main>
 <p id="ld" class="mut">Carregando dados…</p>
 <div id="imp" class="hide"><b>Carregue os dados</b><p class="mut">O site tenta ler <i>data/jogos.csv</i> automaticamente; se você chegou aqui, o arquivo não foi encontrado (ou a página foi aberta direto do computador). Selecione o arquivo CSV com os jogos (ex.: <i>campeonato-brasileiro-full.csv</i>, de bases públicas no GitHub/Kaggle). Colunas esperadas: rodada, data, mandante, visitante, placar do mandante e do visitante. Os dados ficam salvos neste navegador.</p>
@@ -296,12 +307,25 @@ body{overflow-x:clip}
 <label id="lo">Ordenar por<div class="seg" id="ord"><button data-o="r" class="on">Rodada</button><button data-o="d">Data</button></div></label>
 <label>Time<select id="ft"></select></label></div><div class="card" id="jl"></div></div>
 </div>
-<footer class="site-f"><nav aria-label="Informações do site"><a href="classificacao/">Classificações por ano</a><a href="time/">Times</a><a href="campeoes/">Campeões</a><a href="confrontos/">Clássicos</a><a href="sobre.html">Sobre</a><a href="privacidade.html">Política de privacidade</a><a href="contato.html">Contato</a><a href="https://www.instagram.com/brasileiraoemnumeros?avpt=bGMxeng1Nm51YWNs" target="_blank" rel="noopener noreferrer me">Instagram</a></nav>
+<footer class="site-f"><nav aria-label="Informações do site"><a href="classificacao/">Classificações por ano</a><a href="time/">Times</a><a href="campeoes/">Campeões</a><a href="confrontos/">Clássicos</a><a href="sobre.html">Sobre</a><a href="privacidade.html">Política de privacidade</a><a href="contato.html">Contato</a></nav>
 <div>Football data provided by the <a href="https://www.football-data.org" target="_blank" rel="noopener">Football-Data.org</a> API</div>
 <div>Site independente, sem vínculo com a CBF ou com os clubes. © Victor Orrico</div><div id="upd"></div></footer>
 </main>
 <div id="bd"></div>
 <div id="more" role="menu" aria-label="Mais seções"><button data-t="p">👕 Time</button><button data-t="v">⚔️ Confrontos</button><button data-t="h">📚 Histórico</button><button data-t="e">📉 Evolução</button></div>
 <nav id="bnav" class="hide" aria-label="Navegação principal"><button data-t="c"><span aria-hidden="true">📊</span>Classificação</button><button data-t="x"><span aria-hidden="true">📈</span>Estatísticas</button><button data-t="j"><span aria-hidden="true">⚽</span>Jogos</button><button data-t="s"><span aria-hidden="true">🎯</span>Simulação</button><button data-t="more" aria-haspopup="true"><span aria-hidden="true">⋯</span>Mais</button></nav>
+<dialog id="instd" aria-labelledby="instt"><div class="ib0">
+<h2 id="instt">📲 Instale o Brasileirão em Números</h2>
+<p class="mut" style="margin:0">Leva menos de 10 segundos e não ocupa praticamente espaço.</p>
+<ul>
+<li><i>⚡</i><div><b>Abre com um toque</b><span>Direto da tela inicial, como qualquer aplicativo.</span></div></li>
+<li><i>📱</i><div><b>Tela cheia</b><span>Sem barra do navegador, com mais espaço para as tabelas.</span></div></li>
+<li><i>📶</i><div><b>Funciona com internet fraca</b><span>O que você já consultou fica guardado no aparelho.</span></div></li>
+<li><i>🔄</i><div><b>Sempre atualizado</b><span>Os dados novos de cada rodada chegam sozinhos.</span></div></li>
+<li><i>🆓</i><div><b>Grátis e sem loja</b><span>Sem cadastro, sem anúncios, direto pelo navegador.</span></div></li>
+</ul>
+<p id="instman" class="how hide"></p>
+<div class="acts"><button id="instno" type="button">Agora não</button><button id="instgo" type="button" class="hide">Instalar agora</button></div>
+</div></dialog>
 <script src="app.js"></script><script data-goatcounter="https://brasileiraoemnumeros.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </body></html>

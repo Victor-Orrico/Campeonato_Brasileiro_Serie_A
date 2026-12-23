@@ -479,14 +479,24 @@ R.slice().reverse().map(r=>`<tr><td>${r.y}</td><td>${r.pos}º</td><td class="p">
 const isMob=()=>typeof matchMedia=='function'&&matchMedia('(max-width:720px)').matches;
 const dbd=f=>{let t;return()=>{clearTimeout(t);t=setTimeout(f,220)}};
 const mqDark=()=>typeof matchMedia=='function'&&matchMedia('(prefers-color-scheme: dark)').matches;
-function applyTheme(m){const r=document.documentElement;if(r){if(m=='light'||m=='dark')r.setAttribute('data-theme',m);else r.removeAttribute('data-theme')}const dark=m=='dark'||(m!='light'&&mqDark()),b=$('#thm');b.checked=dark;b.setAttribute('aria-checked',dark);b.dataset.m=m}
+function applyTheme(m){const r=document.documentElement;if(r){if(m=='light'||m=='dark')r.setAttribute('data-theme',m);else r.removeAttribute('data-theme')}const dark=m=='dark'||(m!='light'&&mqDark()),b=$('#thm');b.textContent=dark?'🌙':'☀️';b.title=dark?'Tema escuro (clique para o claro)':'Tema claro (clique para o escuro)';b.setAttribute('aria-pressed',dark);b.dataset.d=dark?'1':'0';b.dataset.m=m}
 function initTheme(){let m='auto';try{m=localStorage.getItem('bra_theme')||'auto'}catch(e){}if(m!='light'&&m!='dark')m='auto';applyTheme(m);
-$('#thm').onchange=()=>{const n=$('#thm').checked?'dark':'light';try{localStorage.setItem('bra_theme',n)}catch(e){}applyTheme(n)};
+$('#thm').onclick=()=>{gcEvent('recurso/tema');const n=$('#thm').dataset.d=='1'?'light':'dark';try{localStorage.setItem('bra_theme',n)}catch(e){}applyTheme(n)};
 if(typeof matchMedia=='function'){const q=matchMedia('(prefers-color-scheme: dark)');if(q.addEventListener)q.addEventListener('change',()=>{if(($('#thm').dataset.m||'auto')=='auto')applyTheme('auto')})}}
 function seg(id,attr,key){$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;st[key]=b.dataset[attr];$$(id+' button').forEach(x=>x.classList.toggle('on',x==b));draw()}}
 initTheme();
-let dip=null;if(typeof addEventListener=='function')addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;$('#inst').classList.remove('hide')});
-$('#inst').onclick=()=>{if(dip){dip.prompt();dip=null;$('#inst').classList.add('hide')}};
+let dip=null;
+const isApp=()=>(typeof matchMedia=='function'&&matchMedia('(display-mode: standalone)').matches)||(typeof navigator!='undefined'&&navigator.standalone===true);
+function instHow(){const ua=typeof navigator!='undefined'?navigator.userAgent||'':'',ios=/iPad|iPhone|iPod/.test(ua)||(/Macintosh/.test(ua)&&typeof navigator!='undefined'&&navigator.maxTouchPoints>1);
+return ios?'<b>No iPhone/iPad:</b> toque no botão Compartilhar (quadrado com seta) e escolha <b>Adicionar à Tela de Início</b>.':'<b>Neste navegador:</b> abra o menu (⋮ ou ⋯) e escolha <b>Instalar aplicativo</b> ou <b>Adicionar à tela inicial</b>.'}
+function openInst(){const d=$('#instd');if(!d)return;$('#instgo').classList.toggle('hide',!dip);const h=$('#instman');h.classList.toggle('hide',!!dip);if(!dip)h.innerHTML=instHow();if(d.showModal){if(!d.open)d.showModal()}else d.setAttribute('open','')}
+function closeInst(){const d=$('#instd');if(!d)return;if(d.close)d.close();else d.removeAttribute('open')}
+if(typeof addEventListener=='function'){addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e});addEventListener('appinstalled',()=>{dip=null;$('#inst').classList.add('hide');closeInst()})}
+if(isApp())$('#inst').classList.add('hide');
+$('#inst').onclick=()=>{gcEvent('recurso/instalar-aviso');openInst()};
+$('#instno').onclick=closeInst;
+$('#instd').addEventListener('click',e=>{if(e.target==$('#instd'))closeInst()});
+$('#instgo').onclick=()=>{if(!dip)return;gcEvent('recurso/instalar-aceito');const p=dip;dip=null;closeInst();p.prompt()};
 if(typeof navigator!='undefined'&&navigator.serviceWorker&&typeof location!='undefined'&&/^https?:/.test(location.protocol||''))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 seg('#tabs','t','t');
 $('#bnav').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t=='more'){openSheet(false);$('#more').classList.toggle('show');return}go(b.dataset.t)};

@@ -1,6 +1,6 @@
 // Service worker: abre o site sem internet depois da primeira visita.
 // Estratégia "rede primeiro": busca sempre a versão mais nova (inclusive o jogos.csv) e usa a cópia guardada só se estiver offline.
-const V = "brasileirao-v4";
+const V = "brasileirao-v5";
 const CORE = ["./", "./index.html", "./app.js", "./tema.js", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png"];
 
 self.addEventListener("install", e => {
