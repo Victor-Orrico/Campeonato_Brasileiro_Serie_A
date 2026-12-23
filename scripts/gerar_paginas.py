@@ -372,11 +372,11 @@ class Pagina:
 <link rel="stylesheet" href="{base}estatico.css">
 </head><body>
 <header><div><a class="logo" href="{base}">⚽ {NOME_SITE}</a>
-<nav aria-label="Seções"><a href="{base}">Aplicativo</a><a href="{base}classificacao/">Classificações</a><a href="{base}time/">Times</a><a href="{base}campeoes/">Campeões</a><a href="{base}confrontos/">Confrontos</a></nav></div></header>
+<nav aria-label="Seções"><a href="{base}">Aplicativo</a><a href="{base}classificacao/">Classificações</a><a href="{base}time/">Times</a><a href="{base}campeoes/">Campeões</a><a href="{base}confrontos/">Confrontos</a><a href="https://www.instagram.com/brasileiraoemnumeros?avpt=bGMxeng1Nm51YWNs" target="_blank" rel="noopener noreferrer me" aria-label="Instagram @brasileiraoemnumeros" title="Instagram @brasileiraoemnumeros" style="display:inline-flex;opacity:1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a></nav></div></header>
 <main>
 {self.corpo}
 </main>
-<footer><nav aria-label="Informações do site"><a href="{base}sobre.html">Sobre</a><a href="{base}privacidade.html">Política de privacidade</a><a href="{base}contato.html">Contato</a><a href="https://www.instagram.com/brasileiraoemnumeros?avpt=bGMxeng1Nm51YWNs" target="_blank" rel="noopener noreferrer me">Instagram</a></nav>
+<footer><nav aria-label="Informações do site"><a href="{base}sobre.html">Sobre</a><a href="{base}privacidade.html">Política de privacidade</a><a href="{base}contato.html">Contato</a></nav>
 <div>Football data provided by the <a href="https://www.football-data.org" target="_blank" rel="noopener">Football-Data.org</a> API</div>
 <div>Site independente, sem vínculo com a CBF ou com os clubes. © Victor Orrico</div></footer>
 {GOATCOUNTER}
