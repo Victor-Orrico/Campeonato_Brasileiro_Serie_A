@@ -328,8 +328,8 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://brasileiraoemnumeros.com.br/time/barueri/</loc>
-    <lastmod>2009-12-06</lastmod>
+    <loc>https://brasileiraoemnumeros.com.br/time/gremio-barueri/</loc>
+    <lastmod>2010-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -353,12 +353,6 @@
   </url>
   <url>
     <loc>https://brasileiraoemnumeros.com.br/time/guarani/</loc>
-    <lastmod>2010-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://brasileiraoemnumeros.com.br/time/gremio-prudente/</loc>
     <lastmod>2010-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -418,7 +412,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://brasileiraoemnumeros.com.br/time/clube-do-remo/</loc>
+    <loc>https://brasileiraoemnumeros.com.br/time/remo/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
