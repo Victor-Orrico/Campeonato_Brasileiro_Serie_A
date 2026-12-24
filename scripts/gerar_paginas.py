@@ -37,25 +37,30 @@ NOME_SITE = "Brasileirão em Números"
 # (nomes como aparecem no CSV, sem se preocupar com acentos/maiúsculas).
 GRUPOS_CONFRONTOS = [
     ("Rio de Janeiro", ["Flamengo", "Botafogo", "Fluminense", "Vasco"]),   # todas as combinações
-    ("São Paulo", ["Palmeiras", "Corinthians", "Santos", "Sao Paulo"]),     # todas as combinações
+    ("São Paulo", ["Palmeiras", "Corinthians", "Santos", "São Paulo"]),     # todas as combinações
 ]
 PARES_CONFRONTOS = [
-    ("Bahia", "Vitoria"), ("Athletico-PR", "Coritiba"), ("Fortaleza", "Ceara"),
-    ("Gremio", "Internacional"), ("Atletico-MG", "Cruzeiro"),
+    ("Bahia", "Vitória"), ("Athletico-PR", "Coritiba"), ("Fortaleza", "Ceará"),
+    ("Grêmio", "Internacional"), ("Atlético-MG", "Cruzeiro"),
 ]
 # apelidos dos clássicos (chave = par ordenado por nome normalizado)
 APELIDOS = {
     ("flamengo", "fluminense"): "Fla-Flu",
     ("flamengo", "vasco"): "Clássico dos Milhões",
+    ("flamengo", "botafogo"): "Clássico da Rivalidade",
     ("botafogo", "fluminense"): "Clássico Vovô",
+    ("botafogo", "vasco"): "Clássico da Amizade",
+    ("fluminese", "vasco"): "Clássico dos Gigantes",
     ("corinthians", "palmeiras"): "Derby Paulista",
-    ("corinthians", "sao paulo"): "Majestoso",
-    ("palmeiras", "sao paulo"): "Choque-Rei",
-    ("santos", "sao paulo"): "San-São",
-    ("bahia", "vitoria"): "Ba-Vi",
+    ("corinthians", "são paulo"): "Majestoso",
+    ("corinthians", "santos"): "Clássico Alvinegro",
+    ("palmeiras", "santos"): "Clássico da Saudade",
+    ("palmeiras", "são paulo"): "Choque-Rei",
+    ("santos", "são paulo"): "San-São",
+    ("bahia", "vitória"): "Ba-Vi",
     ("athletico-pr", "coritiba"): "Atletiba",
-    ("ceara", "fortaleza"): "Clássico-Rei",
-    ("gremio", "internacional"): "Gre-Nal",
+    ("ceará", "fortaleza"): "Clássico-Rei",
+    ("grêmio", "internacional"): "Gre-Nal",
     ("atletico-mg", "cruzeiro"): "Clássico Mineiro",
 }
 
