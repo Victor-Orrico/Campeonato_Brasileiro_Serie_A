@@ -504,8 +504,24 @@ $('#more').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)};
 $('#srchs').onchange=()=>{const n=$('#srchs').value||null;setFx(n);st.scr=!!n;draw()};
 $('#srch').onchange=()=>{const v=$('#srch').value.trim(),n=findTeam(v);if(v&&!n)return;setFx(n);st.scr=!!n;draw()};
 $('#srch').oninput=()=>{const v=$('#srch').value.trim();if(!v){if(st.fx){setFx(null);draw()}return}const k=nk(v),n=allTeams().find(t=>nk(t)==k);if(n&&n!=st.fx){setFx(n);st.scr=true;draw()}};
-$('#lnk').onclick=()=>{gcEvent('recurso/copiar-link');const u=typeof location!='undefined'?location.href:'';const ok=()=>{const r=$('#lnk').getBoundingClientRect();showTip('Link copiado!',r.left+r.width/2,r.top)};
-if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,()=>prompt('Copie o link:',u));else prompt('Copie o link:',u)};
+function copyLink(from){const u=typeof location!='undefined'?location.href:'';const ok=()=>{const r=(from||$('#lnk')).getBoundingClientRect();showTip('Link copiado!',r.left+r.width/2,r.top)};
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,()=>prompt('Copie o link:',u));else prompt('Copie o link:',u)}
+function shareData(){return{u:location.href,title:document.title||'Brasileirão em Números',text:'Veja esta tela do Brasileirão em Números:'}}
+function closeShare(){const d=$('#shd');if(d.close)d.close();else d.removeAttribute('open')}
+function openShare(){const d=shareData(),e=encodeURIComponent,msg=d.text+' '+d.u;
+$('#shs').textContent='Compartilhe esta tela exatamente como você está vendo.';
+$('#shw').href='https://wa.me/?text='+e(msg);$('#sht2').href='https://t.me/share/url?url='+e(d.u)+'&text='+e(d.text);
+$('#shx').href='https://twitter.com/intent/tweet?text='+e(d.text)+'&url='+e(d.u);$('#shf').href='https://www.facebook.com/sharer/sharer.php?u='+e(d.u);
+$('#she').href='mailto:?subject='+e(d.text)+'&body='+e(msg);
+const can=typeof navigator!='undefined'&&typeof navigator.share=='function';$('#shm').classList.toggle('hide',!can);
+$('#shi').textContent=can?'':'Para o Instagram: copie o link e cole no story, na bio ou numa mensagem direta (o Instagram não aceita compartilhar direto de um site no computador).';
+const dg=$('#shd');if(dg.showModal){if(!dg.open)dg.showModal()}else dg.setAttribute('open','')}
+$('#lnk').onclick=()=>{gcEvent('recurso/compartilhar');const d=shareData(),touch=typeof matchMedia=='function'&&matchMedia('(pointer: coarse)').matches;
+if(touch&&typeof navigator.share=='function'){navigator.share({title:d.title,text:d.text,url:d.u}).then(()=>gcEvent('recurso/compartilhar-ok'),e=>{if(!e||e.name!='AbortError')openShare()})}else openShare()};
+$('#shno').onclick=closeShare;$('#shd').addEventListener('click',e=>{if(e.target==$('#shd'))closeShare()});
+$('#shc').onclick=()=>{gcEvent('recurso/compartilhar-copiar');closeShare();copyLink()};
+$('#shm').onclick=()=>{const d=shareData();navigator.share({title:d.title,text:d.text,url:d.u}).then(()=>{gcEvent('recurso/compartilhar-ok');closeShare()},()=>{})};
+$('#shd').addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a');if(a&&a.id)gcEvent('recurso/compartilhar-'+({shw:'whatsapp',sht2:'telegram',shx:'x',shf:'facebook',she:'email'}[a.id]||'outro'))});
 $('#fclose2').onclick=()=>openSheet(false);$('#fclose').onclick=()=>openSheet(false);$('#bd').onclick=()=>openSheet(false);$('#clrf').onclick=resetFilters;$('#retry').onclick=()=>location.reload();
 $('#chips').onclick=e=>{if(e.target.closest('#fbtn')){openSheet(true);return}const b=e.target.closest('[data-chip]');if(!b)return;const k=b.dataset.chip;
 if(k=='m')st.m='t';else if(k=='n')st.tn='t';else if(k=='r'){$('#x0').value='';$('#x').value=''}else if(k=='f')setFx(null);else if(k=='t')$('#ft').value='';else if(k=='sk')st.sk=null;else if(k=='xk')st.xk=null;else if(k=='all'){resetFilters();return}draw()};
