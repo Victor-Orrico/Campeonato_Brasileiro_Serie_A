@@ -148,7 +148,7 @@ $('#jl').innerHTML=`<div style="display:flex;gap:8px;align-items:center;flex-wra
 const PEN=[
  {y:2013,t:'Portuguesa',p:4,r:38,m:'escalação irregular de Héverton'},
  {y:2013,t:'Flamengo',p:4,r:38,m:'escalação irregular de André Santos'},
- {y:2010,t:'Gremio Prudente',p:3,r:38,m:'escalação irregular de Paulão'},
+ {y:2010,t:'Grêmio Barueri',p:3,r:38,m:'escalação irregular de Paulão'},
  {y:2016,t:'Santa Cruz',p:3,r:38,m:'atraso de salário'},
  {y:2018,t:'Sport',p:3,r:38,m:'atraso de salário'}
 ];
