@@ -346,6 +346,13 @@ footer nav{display:flex;gap:6px 18px;justify-content:center;flex-wrap:wrap;margi
 """
 
 
+import hashlib
+# número de versão dos arquivos de apoio: muda quando o conteúdo muda e força o navegador a baixar de novo
+VER_CSS = hashlib.md5(CSS.encode("utf-8")).hexdigest()[:8]
+_tb = RAIZ / "tema-botao.js"
+VER_JS = hashlib.md5(_tb.read_bytes()).hexdigest()[:8] if _tb.exists() else "0"
+
+
 class Pagina:
     def __init__(self, caminho, titulo, descricao, corpo, profundidade, lastmod, prioridade="0.6", freq="weekly"):
         self.caminho = caminho  # ex.: "classificacao/2019/"
@@ -381,9 +388,9 @@ class Pagina:
 <meta name="twitter:description" content="{d}">
 <meta name="twitter:image" content="{DOMINIO}/og-image.png">
 <link rel="icon" href="{base}icons/icon-192.png">
-<link rel="stylesheet" href="{base}estatico.css">
+<link rel="stylesheet" href="{base}estatico.css?v={VER_CSS}">
 <script src="{base}tema.js"></script>
-<script src="{base}tema-botao.js" defer></script>
+<script src="{base}tema-botao.js?v={VER_JS}" defer></script>
 </head><body>
 <header><div><a class="logo" href="{base}">⚽ {NOME_SITE}</a>
 <nav aria-label="Seções"><a href="{base}">Aplicativo</a><a href="{base}classificacao/">Classificações</a><a href="{base}time/">Times</a><a href="{base}campeoes/">Campeões</a><a href="{base}confrontos/">Confrontos</a><a class="ib" href="https://www.instagram.com/brasileiraoemnumeros?avpt=bGMxeng1Nm51YWNs" target="_blank" rel="noopener noreferrer me" aria-label="Instagram @brasileiraoemnumeros" title="Instagram @brasileiraoemnumeros"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a><button id="thm" type="button" class="ib" aria-label="Alternar entre tema claro e escuro" title="Tema claro / escuro">☀️</button></nav></div></header>
