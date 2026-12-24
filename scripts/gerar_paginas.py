@@ -50,7 +50,7 @@ APELIDOS = {
     ("flamengo", "botafogo"): "Clássico da Rivalidade",
     ("botafogo", "fluminense"): "Clássico Vovô",
     ("botafogo", "vasco"): "Clássico da Amizade",
-    ("fluminese", "vasco"): "Clássico dos Gigantes",
+    ("fluminense", "vasco"): "Clássico dos Gigantes",
     ("corinthians", "palmeiras"): "Derby Paulista",
     ("corinthians", "são paulo"): "Majestoso",
     ("corinthians", "santos"): "Clássico Alvinegro",
@@ -63,6 +63,10 @@ APELIDOS = {
     ("grêmio", "internacional"): "Gre-Nal",
     ("atletico-mg", "cruzeiro"): "Clássico Mineiro",
 }
+
+# as chaves de APELIDOS podem ser escritas com acento/hífen: aqui viram a forma normalizada usada na busca
+APELIDOS_NK = {tuple(sorted(re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFD", x.lower()).encode("ascii", "ignore").decode())
+                            for x in k)): v for k, v in APELIDOS.items()}
 
 CSP = ("default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; "
        "img-src 'self' data: https://crests.football-data.org https://brasileiraoemnumeros.goatcounter.com; "
@@ -300,16 +304,18 @@ def sgs(v):
 
 
 # ---------------------------------------------------------------- HTML
+IBCSS = '.ib{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border-radius:10px;background:#ffffff26;color:#fff!important;border:1px solid #ffffff77;font-size:18px;line-height:1;text-decoration:none!important;cursor:pointer;flex:none;box-sizing:border-box;font-family:inherit;opacity:1!important}.ib:hover{background:#ffffff40}.ib:focus-visible{outline:2px solid #fff;outline-offset:2px}'
 CSS = """\
-:root{--bg:#eef2ef;--fg:#18221d;--card:#fff;--mut:#5a675f;--line:#e3e9e5;--acc:#0e6f7e;--lg:#dcf5e3;--lp:#e4f1fb;--sa:#fdf3d6;--dn:#fde2e2;color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1512;--fg:#e8eeea;--card:#18211d;--mut:#8fa197;--line:#26332d;--acc:#3fbfd4;--lg:#143324;--lp:#12303f;--sa:#3a3114;--dn:#3d1a1a}}
+:root{--bg:#eef2ef;--fg:#18221d;--card:#fff;--mut:#5a675f;--line:#e3e9e5;--acc:#0e6f7e;--lg:#dcf5e3;--lp:#e4f1fb;--sa:#fdf3d6;--dn:#fde2e2;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1512;--fg:#e8eeea;--card:#18211d;--mut:#8fa197;--line:#26332d;--acc:#3fbfd4;--lg:#143324;--lp:#12303f;--sa:#3a3114;--dn:#3d1a1a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1512;--fg:#e8eeea;--card:#18211d;--mut:#8fa197;--line:#26332d;--acc:#3fbfd4;--lg:#143324;--lp:#12303f;--sa:#3a3114;--dn:#3d1a1a}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 16px 32px}
 a{color:var(--acc)}
 header{margin:0 -16px 18px;padding:18px 20px;background:linear-gradient(135deg,#0e6f7e,#0b5563 60%,#083c46);color:#fff}
 header>div{max-width:1000px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
 header a{color:#fff;text-decoration:none}.logo{font-size:20px;font-weight:700;letter-spacing:-.3px}
-header nav{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:14px}header nav a{opacity:.9}header nav a:hover{text-decoration:underline}
+header nav{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:14px;align-items:center}header nav a{opacity:.9}header nav a:hover{text-decoration:underline}
 main{max-width:1000px;margin:0 auto}
 .bc{font-size:13px;color:var(--mut);margin:0 0 6px}.bc a{color:var(--mut)}
 h1{font-size:28px;line-height:1.2;margin:6px 0 12px;letter-spacing:-.4px}
@@ -335,6 +341,7 @@ tr.sa td:first-child{box-shadow:inset 4px 0 #eab308;background:var(--sa)}tr.dn t
 .pn{display:flex;justify-content:space-between;gap:12px;margin:18px 0;font-size:15px}
 footer{max-width:1000px;margin:28px auto 0;padding:16px 0 4px;border-top:1px solid var(--line);text-align:center;color:var(--mut);font-size:13px;line-height:1.7}
 footer nav{display:flex;gap:6px 18px;justify-content:center;flex-wrap:wrap;margin-bottom:6px}
+"""+IBCSS+"""
 @media(max-width:600px){h1{font-size:23px}th,td{padding:6px 5px}}
 """
 
@@ -375,9 +382,11 @@ class Pagina:
 <meta name="twitter:image" content="{DOMINIO}/og-image.png">
 <link rel="icon" href="{base}icons/icon-192.png">
 <link rel="stylesheet" href="{base}estatico.css">
+<script src="{base}tema.js"></script>
+<script src="{base}tema-botao.js" defer></script>
 </head><body>
 <header><div><a class="logo" href="{base}">⚽ {NOME_SITE}</a>
-<nav aria-label="Seções"><a href="{base}">Aplicativo</a><a href="{base}classificacao/">Classificações</a><a href="{base}time/">Times</a><a href="{base}campeoes/">Campeões</a><a href="{base}confrontos/">Confrontos</a><a href="https://www.instagram.com/brasileiraoemnumeros?avpt=bGMxeng1Nm51YWNs" target="_blank" rel="noopener noreferrer me" aria-label="Instagram @brasileiraoemnumeros" title="Instagram @brasileiraoemnumeros" style="display:inline-flex;opacity:1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a></nav></div></header>
+<nav aria-label="Seções"><a href="{base}">Aplicativo</a><a href="{base}classificacao/">Classificações</a><a href="{base}time/">Times</a><a href="{base}campeoes/">Campeões</a><a href="{base}confrontos/">Confrontos</a><a class="ib" href="https://www.instagram.com/brasileiraoemnumeros?avpt=bGMxeng1Nm51YWNs" target="_blank" rel="noopener noreferrer me" aria-label="Instagram @brasileiraoemnumeros" title="Instagram @brasileiraoemnumeros"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a><button id="thm" type="button" class="ib" aria-label="Alternar entre tema claro e escuro" title="Tema claro / escuro">☀️</button></nav></div></header>
 <main>
 {self.corpo}
 </main>
@@ -761,7 +770,7 @@ def main():
             continue
         vistos.add((ka, kb))
         A, B = exib[ka], exib[kb]
-        apel = APELIDOS.get(tuple(sorted((ka, kb))))
+        apel = APELIDOS_NK.get(tuple(sorted((ka, kb))))
         jj = sorted((g for g in jogos if g["hg"] is not None and g["ag"] is not None
                      and {nk(g["h"]), nk(g["a"])} == {ka, kb}), key=lambda g: (g["d"], g["r"]), reverse=True)
         if not jj:
